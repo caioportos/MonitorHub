@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/MonitorHub.App/MonitorHub.App.csproj" />
+    <Project Path="src/MonitorHub.Core/MonitorHub.Core.csproj" />
+    <Project Path="src/MonitorHub.Desktop/MonitorHub.Desktop.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/MonitorHub.Tests/MonitorHub.Tests.csproj" />
+  </Folder>
+</Solution>

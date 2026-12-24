@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Testes sem pacotes externos: "dotnet run" executa tudo. O monitor é simulado; os testes de
+    janelas abrem janelas de teste por alguns segundos (o argumento "sem-janelas" os pula).
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\MonitorHub.Core\MonitorHub.Core.csproj" />
+    <ProjectReference Include="..\..\src\MonitorHub.Desktop\MonitorHub.Desktop.csproj" />
+  </ItemGroup>
+
+</Project>

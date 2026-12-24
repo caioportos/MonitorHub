@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <UseWPF>true</UseWPF>
+    <!-- Só pelo ícone da bandeja e pela posição das telas. -->
+    <UseWindowsForms>true</UseWindowsForms>
+    <AssemblyName>MonitorHub</AssemblyName>
+    <RootNamespace>MonitorHub.App</RootNamespace>
+    <Version>0.3.1</Version>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- Ícone do executável, das janelas e da barra de tarefas (gerado por tools/make-icon.ps1). -->
+    <ApplicationIcon>Assets\MonitorHub.ico</ApplicationIcon>
+    <NoWarn>$(NoWarn);WFO0003</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+    <Using Include="System.IO" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- A mesma imagem, lida pelo ícone perto do relógio. -->
+    <EmbeddedResource Include="Assets\MonitorHub.ico" LogicalName="MonitorHub.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\MonitorHub.Core\MonitorHub.Core.csproj" />
+    <ProjectReference Include="..\MonitorHub.Desktop\MonitorHub.Desktop.csproj" />
+  </ItemGroup>
+
+</Project>

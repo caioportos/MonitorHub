@@ -1,0 +1,6 @@
+<Project>
+  <PropertyGroup>
+    <!-- Tira dos arquivos compilados o caminho da pasta em que foram gerados. -->
+    <PathMap>$(MSBuildThisFileDirectory)=/MonitorHub/</PathMap>
+  </PropertyGroup>
+</Project>

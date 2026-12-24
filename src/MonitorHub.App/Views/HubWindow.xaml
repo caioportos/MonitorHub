@@ -1,0 +1,111 @@
+<Window x:Class="MonitorHub.App.Views.HubWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:views="clr-namespace:MonitorHub.App.Views"
+        Title="MonitorHub" Width="660" Height="760" MinWidth="580" MinHeight="420"
+        WindowStartupLocation="CenterScreen" Background="{StaticResource Surface}">
+    <DockPanel Background="{StaticResource Surface}">
+        <UniformGrid DockPanel.Dock="Top" Rows="1" Margin="17,16,17,8">
+            <Button x:Name="MonitorTab" Content="Brilho" Margin="3,0" Padding="4,7" />
+            <Button x:Name="AreasTab" Content="Áreas" Margin="3,0" Padding="4,7" />
+            <Button x:Name="ExclusiveTab" Content="Exclusivas" Margin="3,0" Padding="4,7" />
+            <Button x:Name="FixedTab" Content="Apps fixos" Margin="3,0" Padding="4,7" />
+            <Button x:Name="EnvironmentsTab" Content="Ambientes" Margin="3,0" Padding="4,7" />
+            <Button x:Name="ShortcutsTab" Content="Atalhos" Margin="3,0" Padding="4,7" />
+        </UniformGrid>
+        <ScrollViewer x:Name="Scroll" VerticalScrollBarVisibility="Auto">
+            <Grid Margin="20,8,20,20">
+                <StackPanel x:Name="MonitorPage">
+                    <StackPanel x:Name="LayerPanel" />
+
+                    <TextBlock Text="Perfis" Style="{StaticResource Heading}" Margin="0,18,0,8" />
+                    <Grid x:Name="ProfileGrid" />
+                    <TextBlock Style="{StaticResource Soft}" Margin="0,6,0,0" TextWrapping="Wrap"
+                               Text="Aplicar usa o perfil agora. Guardar atual grava nele o brilho deste momento. Campo vazio: o perfil não mexe naquela tela." />
+
+                    <TextBlock Text="Windows" Style="{StaticResource Heading}" Margin="0,18,0,8" />
+                    <CheckBox x:Name="StartupBox" Content="Iniciar com o Windows (fica só o ícone perto do relógio)" />
+
+                    <StackPanel Orientation="Horizontal" Margin="0,14,0,0">
+                        <Button x:Name="LogButton" Content="Abrir registro de diagnóstico" />
+                    </StackPanel>
+                    <TextBlock x:Name="MonitorError" Style="{StaticResource Label}" Foreground="IndianRed" TextWrapping="Wrap"
+                               Margin="0,10,0,0" Visibility="Collapsed" />
+                </StackPanel>
+
+                <StackPanel x:Name="AreasPage">
+                    <DockPanel>
+                        <ContentControl x:Name="ScreenChoice" DockPanel.Dock="Right" MinWidth="260" />
+                        <TextBlock Text="Tela" Style="{StaticResource Label}" />
+                    </DockPanel>
+                    <TextBlock Text="Divisões prontas" Style="{StaticResource Soft}" Margin="0,14,0,4" />
+                    <WrapPanel x:Name="Presets" Margin="-3,0" />
+                    <views:ZoneEditor x:Name="Editor" Margin="0,12,0,0" />
+                    <TextBlock Style="{StaticResource Soft}" Margin="0,8,0,0" TextWrapping="Wrap"
+                               Text="Arraste sobre a miniatura para desenhar uma área; ela substitui as que cobrir. Botão direito remove." />
+                    <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                        <Button x:Name="ShowButton" Content="Mostrar na tela" Margin="0,0,8,0" />
+                        <Button x:Name="ResetButton" Content="Voltar à divisão sugerida" />
+                    </StackPanel>
+                    <CheckBox x:Name="SnapBox" Content="Encaixar a janela ao arrastá-la segurando Shift" Margin="0,18,0,0" />
+                    <DockPanel Margin="0,10,0,0">
+                        <TextBox x:Name="GapBox" DockPanel.Dock="Right" Width="80" />
+                        <TextBlock Text="Espaço entre as janelas, em pixels (0 a 40)" Style="{StaticResource Label}" />
+                    </DockPanel>
+                    <TextBlock x:Name="ShortcutHint" Style="{StaticResource Soft}" Margin="0,14,0,0" TextWrapping="Wrap" />
+                </StackPanel>
+
+                <StackPanel x:Name="ExclusivePage">
+                    <CheckBox x:Name="ExclusiveBox" Content="Bloquear as áreas exclusivas" />
+                    <TextBlock Style="{StaticResource Soft}" Margin="0,6,0,12" TextWrapping="Wrap"
+                               Text="Só o programa escolhido entra em uma área exclusiva; as outras janelas são afastadas ao serem soltas, abertas ou maximizadas ali. Uma faixa de ponta a ponta também sai da área útil do Windows, como a barra de tarefas." />
+                    <DockPanel>
+                        <ContentControl x:Name="ExclusiveScreen" DockPanel.Dock="Right" MinWidth="260" />
+                        <TextBlock Text="Tela" Style="{StaticResource Label}" />
+                    </DockPanel>
+                    <TextBlock Text="Adicionar uma faixa" Style="{StaticResource Soft}" Margin="0,14,0,4" />
+                    <WrapPanel x:Name="StripButtons" Margin="-3,0" />
+                    <views:ZoneEditor x:Name="ExclusiveEditor" Margin="0,12,0,0" />
+                    <TextBlock Style="{StaticResource Soft}" Margin="0,8,0,0" TextWrapping="Wrap"
+                               Text="Arraste sobre a miniatura para criar uma área de qualquer tamanho. Desenhar por cima de uma área bloqueada muda o tamanho dela. Botão direito remove. Para medidas exatas, digite os valores abaixo." />
+                    <Button x:Name="ShowExclusive" Content="Mostrar na tela" HorizontalAlignment="Left" Margin="0,10,0,0" />
+                    <StackPanel x:Name="ExclusiveList" Margin="0,14,0,0" />
+                </StackPanel>
+
+                <StackPanel x:Name="FixedPage">
+                    <CheckBox x:Name="FixedBox" Content="Manter os apps fixos em suas áreas" />
+                    <TextBlock Style="{StaticResource Soft}" Margin="0,6,0,12" TextWrapping="Wrap"
+                               Text="Um app fixo abre na área escolhida e volta para ela se for movido. Para soltar uma janela, arraste-a segurando Shift até outra área." />
+                    <ContentControl x:Name="AddFixed" HorizontalAlignment="Left" />
+                    <StackPanel x:Name="FixedList" Margin="0,8,0,0" />
+                </StackPanel>
+
+                <StackPanel x:Name="EnvironmentsPage">
+                    <TextBlock Style="{StaticResource Soft}" Margin="0,0,0,12" TextWrapping="Wrap"
+                               Text="Um ambiente abre vários programas, coloca cada um em sua área e pode aplicar um perfil de brilho. Arrume as janelas como quiser e clique no botão abaixo." />
+                    <Button x:Name="CaptureButton" Content="Criar ambiente com as janelas abertas" HorizontalAlignment="Left" />
+                    <TextBlock x:Name="CaptureMessage" Style="{StaticResource Soft}" Margin="0,6,0,0" TextWrapping="Wrap"
+                               Visibility="Collapsed" />
+                    <StackPanel x:Name="EnvironmentList" Margin="0,8,0,0" />
+                </StackPanel>
+
+                <StackPanel x:Name="ShortcutsPage">
+                    <TextBlock Style="{StaticResource Soft}" Margin="0,0,0,8" TextWrapping="Wrap"
+                               Text="Clique no campo e pressione a combinação. Backspace remove. Os atalhos dos ambientes ficam na aba Ambientes." />
+                    <TextBlock x:Name="ShortcutError" Style="{StaticResource Label}" Foreground="IndianRed" TextWrapping="Wrap"
+                               Margin="0,0,0,8" Visibility="Collapsed" />
+                    <Grid x:Name="HotkeyGrid">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="220" />
+                        </Grid.ColumnDefinitions>
+                    </Grid>
+                    <DockPanel Margin="0,10,0,0">
+                        <TextBox x:Name="StepBox" DockPanel.Dock="Right" Width="220" />
+                        <TextBlock Text="Quanto cada toque muda (1 a 25)" Style="{StaticResource Label}" />
+                    </DockPanel>
+                </StackPanel>
+            </Grid>
+        </ScrollViewer>
+    </DockPanel>
+</Window>

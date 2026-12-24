@@ -1,0 +1,27 @@
+<Window x:Class="MonitorHub.App.Views.OsdWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="MonitorHub" Width="380" SizeToContent="Height" WindowStyle="None" ResizeMode="NoResize"
+        ShowInTaskbar="False" Topmost="True" ShowActivated="False" Focusable="False"
+        AllowsTransparency="True" Background="Transparent">
+    <Border Background="#EE1F1F23" BorderBrush="{StaticResource Line}" BorderThickness="1" CornerRadius="12" Padding="18,14">
+        <StackPanel>
+            <DockPanel>
+                <TextBlock x:Name="ValueText" DockPanel.Dock="Right" Style="{StaticResource Heading}" />
+                <TextBlock x:Name="LabelText" Style="{StaticResource Label}" TextWrapping="Wrap" />
+            </DockPanel>
+            <ProgressBar x:Name="Bar" Height="6" Margin="0,10,0,0" Minimum="0" Maximum="100"
+                         Foreground="{StaticResource Accent}" Background="{StaticResource Line}" BorderThickness="0">
+                <ProgressBar.Template>
+                    <ControlTemplate TargetType="ProgressBar">
+                        <Grid x:Name="PART_Track">
+                            <Border Background="{TemplateBinding Background}" CornerRadius="3" />
+                            <Border x:Name="PART_Indicator" Background="{TemplateBinding Foreground}" CornerRadius="3"
+                                    HorizontalAlignment="Left" />
+                        </Grid>
+                    </ControlTemplate>
+                </ProgressBar.Template>
+            </ProgressBar>
+        </StackPanel>
+    </Border>
+</Window>
